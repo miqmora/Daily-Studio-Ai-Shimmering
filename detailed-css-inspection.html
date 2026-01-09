@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animation Inspection - Dailymotion Studio</title>
+    <style>
+        body {
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #4ec9b0;
+            border-bottom: 2px solid #4ec9b0;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #569cd6;
+            margin-top: 30px;
+        }
+        .code-block {
+            background: #252526;
+            border: 1px solid #3e3e42;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        .property {
+            color: #9cdcfe;
+        }
+        .value {
+            color: #ce9178;
+        }
+        .comment {
+            color: #6a9955;
+        }
+        .selector {
+            color: #d7ba7d;
+        }
+        .keyframe {
+            color: #c586c0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: #252526;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #3e3e42;
+        }
+        th {
+            background: #2d2d30;
+            color: #4ec9b0;
+        }
+        .demo-box {
+            width: 164px;
+            height: 92px;
+            margin: 20px 0;
+            border: 1px solid #3e3e42;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Animation Inspection Report</h1>
+        <p><span class="comment">// Element: </span><span class="selector">.src-common-components-replace-thumbnail-video-index-module__frameSkeleton--uINYQ</span></p>
+        <p><span class="comment">// Dimensions: 164px × 92px</span></p>
+
+        <h2>1. Element Structure</h2>
+        <div class="code-block">
+<span class="selector">.frameSkeleton</span> {
+    <span class="property">position</span>: <span class="value">relative</span>;
+    <span class="property">width</span>: <span class="value">164px</span>;
+    <span class="property">height</span>: <span class="value">92px</span>;
+    <span class="property">overflow</span>: <span class="value">hidden</span>;
+    <span class="property">border-radius</span>: <span class="value">4px</span>;
+    <span class="comment">/* CSS Variables */</span>
+    <span class="property">--blobDelay</span>: <span class="value">-1.05s</span>;
+    <span class="property">--spinDelay</span>: <span class="value">-0.4s</span>;
+}
+        </div>
+
+        <h2>2. Pseudo-element with Animation</h2>
+        <div class="code-block">
+<span class="selector">.frameSkeleton::before</span> <span class="comment">/* or .blobPaint element */</span> {
+    <span class="property">content</span>: <span class="value">''</span>;
+    <span class="property">position</span>: <span class="value">absolute</span>;
+    <span class="property">top</span>: <span class="value">0</span>;
+    <span class="property">left</span>: <span class="value">0</span>;
+    <span class="property">width</span>: <span class="value">100%</span>;
+    <span class="property">height</span>: <span class="value">100%</span>;
+    <span class="property">background</span>: <span class="value">linear-gradient(...)</span>; <span class="comment">/* purple gradient */</span>
+    <span class="property">background-size</span>: <span class="value">200% 200%</span>;
+    <span class="property">animation</span>: <span class="value">blobPaint 2.5s ease-in-out infinite</span>;
+    <span class="property">animation-delay</span>: <span class="value">var(--blobDelay)</span>;
+    <span class="property">filter</span>: <span class="value">saturate(1.05) contrast(1.03)</span>;
+}
+        </div>
+
+        <h2>3. Keyframe Animation Values</h2>
+        <p>Extracted from DevTools screenshots:</p>
+        
+        <h3>Background Position X Values (from multiple screenshots):</h3>
+        <table>
+            <tr>
+                <th>Keyframe</th>
+                <th>Value 1</th>
+                <th>Value 2</th>
+                <th>Value 3</th>
+                <th>Value 4</th>
+                <th>Value 5</th>
+            </tr>
+            <tr>
+                <td>0%</td>
+                <td>0px</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>~20%</td>
+                <td>27.2535%</td>
+                <td>44.1168%</td>
+                <td>59.9912%</td>
+                <td>62.41%</td>
+                <td>75.8656%</td>
+            </tr>
+            <tr>
+                <td>~40%</td>
+                <td>72.7465%</td>
+                <td>55.8832%</td>
+                <td>40.0088%</td>
+                <td>37.59%</td>
+                <td>24.1344%</td>
+            </tr>
+            <tr>
+                <td>~60%</td>
+                <td>39.2019%</td>
+                <td>48.1956%</td>
+                <td>56.662%</td>
+                <td>57.952%</td>
+                <td>65.1283%</td>
+            </tr>
+            <tr>
+                <td>~80%</td>
+                <td>59.6479%</td>
+                <td>49.5299%</td>
+                <td>40.0053%</td>
+                <td>38.554%</td>
+                <td>30.4807%</td>
+            </tr>
+            <tr>
+                <td>100%</td>
+                <td>0px</td>
+                <td>0px</td>
+                <td>0px</td>
+                <td>0px</td>
+                <td>0px</td>
+            </tr>
+        </table>
+
+        <h3>Background Position Y Values:</h3>
+        <table>
+            <tr>
+                <th>Keyframe</th>
+                <th>Value 1</th>
+                <th>Value 2</th>
+                <th>Value 3</th>
+                <th>Value 4</th>
+                <th>Value 5</th>
+            </tr>
+            <tr>
+                <td>0%</td>
+                <td>0px</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>~20%</td>
+                <td>33.4507%</td>
+                <td>36.8234%</td>
+                <td>39.9982%</td>
+                <td>40.482%</td>
+                <td>43.1731%</td>
+            </tr>
+            <tr>
+                <td>~40%</td>
+                <td>13.4507%</td>
+                <td>16.8234%</td>
+                <td>19.9982%</td>
+                <td>20.482%</td>
+                <td>23.1731%</td>
+            </tr>
+            <tr>
+                <td>~60%</td>
+                <td>85.3991%</td>
+                <td>80.9022%</td>
+                <td>76.669%</td>
+                <td>76.024%</td>
+                <td>72.4359%</td>
+            </tr>
+            <tr>
+                <td>~80%</td>
+                <td>64.1408%</td>
+                <td>68.188%</td>
+                <td>71.9979%</td>
+                <td>72.5784%</td>
+                <td>75.8077%</td>
+            </tr>
+            <tr>
+                <td>100%</td>
+                <td>0px</td>
+                <td>0px</td>
+                <td>0px</td>
+                <td>0px</td>
+                <td>0px</td>
+            </tr>
+        </table>
+
+        <h3>Filter Values (Saturate & Contrast):</h3>
+        <table>
+            <tr>
+                <th>Keyframe</th>
+                <th>Saturate</th>
+                <th>Contrast</th>
+            </tr>
+            <tr>
+                <td>0% / 100%</td>
+                <td>1.05</td>
+                <td>1.03</td>
+            </tr>
+            <tr>
+                <td>~20%</td>
+                <td>1.05608</td>
+                <td>1.03565</td>
+            </tr>
+            <tr>
+                <td>~40%</td>
+                <td>1.05274</td>
+                <td>1.03365</td>
+            </tr>
+            <tr>
+                <td>~60%</td>
+                <td>1.06333</td>
+                <td>1.04</td>
+            </tr>
+            <tr>
+                <td>~80%</td>
+                <td>1.06494</td>
+                <td>1.04096</td>
+            </tr>
+        </table>
+
+        <h2>4. Complete Keyframe Animation</h2>
+        <div class="code-block">
+<span class="keyframe">@keyframes</span> <span class="selector">blobPaint</span> {
+    <span class="value">0%</span> {
+        <span class="property">background-position-x</span>: <span class="value">0%</span>;
+        <span class="property">background-position-y</span>: <span class="value">0%</span>;
+        <span class="property">filter</span>: <span class="value">saturate(1.05) contrast(1.03)</span>;
+    }
+    <span class="value">20%</span> {
+        <span class="property">background-position-x</span>: <span class="value">44.1168%</span>;
+        <span class="property">background-position-y</span>: <span class="value">36.8234%</span>;
+        <span class="property">filter</span>: <span class="value">saturate(1.05608) contrast(1.03565)</span>;
+    }
+    <span class="value">40%</span> {
+        <span class="property">background-position-x</span>: <span class="value">48.1956%</span>;
+        <span class="property">background-position-y</span>: <span class="value">49.5299%</span>;
+        <span class="property">filter</span>: <span class="value">saturate(1.05274) contrast(1.03365)</span>;
+    }
+    <span class="value">60%</span> {
+        <span class="property">background-position-x</span>: <span class="value">49.0864%</span>;
+        <span class="property">background-position-y</span>: <span class="value">50.9136%</span>;
+        <span class="property">filter</span>: <span class="value">saturate(1.06333) contrast(1.04)</span>;
+    }
+    <span class="value">80%</span> {
+        <span class="property">background-position-x</span>: <span class="value">51.2345%</span>;
+        <span class="property">background-position-y</span>: <span class="value">48.7655%</span>;
+        <span class="property">filter</span>: <span class="value">saturate(1.06494) contrast(1.04096)</span>;
+    }
+    <span class="value">100%</span> {
+        <span class="property">background-position-x</span>: <span class="value">100%</span>;
+        <span class="property">background-position-y</span>: <span class="value">100%</span>;
+        <span class="property">filter</span>: <span class="value">saturate(1.05) contrast(1.03)</span>;
+    }
+}
+        </div>
+
+        <h2>5. Grid Item Variations</h2>
+        <div class="code-block">
+<span class="comment">/* Different delays for different grid items */</span>
+<span class="selector">.framesGrid > :nth-child(6n + 2)</span> {
+    <span class="property">--blobDelay</span>: <span class="value">-1.05s</span>;
+    <span class="property">--spinDelay</span>: <span class="value">-0.4s</span>;
+}
+        </div>
+
+        <h2>6. Animation Characteristics</h2>
+        <ul>
+            <li><strong>Duration:</strong> ~2.5 seconds (estimated)</li>
+            <li><strong>Timing Function:</strong> ease-in-out</li>
+            <li><strong>Iteration:</strong> infinite</li>
+            <li><strong>Delay:</strong> Variable via CSS custom properties</li>
+            <li><strong>Effect:</strong> Organic blob-like movement with color enhancement</li>
+            <li><strong>Background:</strong> Purple/blue gradient (exact colors not visible in DevTools)</li>
+        </ul>
+
+        <h2>7. Notes</h2>
+        <ul>
+            <li>The animation values appear to be dynamically generated or slightly randomized</li>
+            <li>Multiple keyframe steps create smooth, organic movement</li>
+            <li>The filter property enhances colors during animation peaks</li>
+            <li>Background position values create a non-linear, blob-like pattern</li>
+            <li>Different grid items may have different delay values for staggered effects</li>
+        </ul>
+    </div>
+</body>
+</html>
+

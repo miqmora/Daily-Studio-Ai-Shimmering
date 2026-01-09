@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thumbnail Shimmering Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .frame-skeleton {
+            width: 164px;
+            height: 92px;
+            background: #e1e1e1;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .frame-skeleton::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.6) 50%,
+                transparent 100%
+            );
+            animation: shimmer-sweep 1.5s ease-in-out infinite;
+        }
+
+        @keyframes shimmer-sweep {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Enhanced version with blob rotating anti-clockwise */
+        .frame-skeleton-enhanced {
+            width: 164px;
+            height: 92px;
+            background: #e8d5ff;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .frame-skeleton-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(
+                circle at 30% 30%,
+                #b891ff 0%,
+                rgba(184, 145, 255, 0.8) 25%,
+                rgba(184, 145, 255, 0.5) 45%,
+                rgba(184, 145, 255, 0.3) 60%,
+                transparent 75%
+            );
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(20px);
+            animation: blob-rotate-counterclockwise 3s ease-in-out infinite;
+        }
+
+        @keyframes blob-rotate-counterclockwise {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) scale(1);
+                filter: blur(20px) saturate(1.1) contrast(1.05);
+            }
+            25% {
+                transform: translate(-50%, -50%) rotate(-90deg) scale(1.1);
+                filter: blur(22px) saturate(1.15) contrast(1.08);
+            }
+            50% {
+                transform: translate(-50%, -50%) rotate(-180deg) scale(0.95);
+                filter: blur(18px) saturate(1.12) contrast(1.06);
+            }
+            75% {
+                transform: translate(-50%, -50%) rotate(-270deg) scale(1.05);
+                filter: blur(21px) saturate(1.18) contrast(1.1);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(-360deg) scale(1);
+                filter: blur(20px) saturate(1.1) contrast(1.05);
+            }
+        }
+
+        /* v10: Enhanced Shimmer with AI colors */
+        .ai-shimmer-10 {
+            width: 164px;
+            height: 92px;
+            background: rgba(216, 78, 118, 0.5);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-shimmer-10::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(
+                circle at 30% 30%,
+                rgba(128, 87, 255, 0.75) 0%,
+                rgba(128, 87, 255, 0.6) 25%,
+                rgba(128, 87, 255, 0.375) 45%,
+                rgba(128, 87, 255, 0.225) 60%,
+                transparent 75%
+            );
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(20px);
+            animation: blob-rotate-counterclockwise-10 3s ease-in-out infinite;
+        }
+
+        @keyframes blob-rotate-counterclockwise-10 {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) scale(1);
+                filter: blur(20px) saturate(1.1) contrast(1.05);
+            }
+            25% {
+                transform: translate(-50%, -50%) rotate(-90deg) scale(1.1);
+                filter: blur(22px) saturate(1.15) contrast(1.08);
+            }
+            50% {
+                transform: translate(-50%, -50%) rotate(-180deg) scale(0.95);
+                filter: blur(18px) saturate(1.12) contrast(1.06);
+            }
+            75% {
+                transform: translate(-50%, -50%) rotate(-270deg) scale(1.05);
+                filter: blur(21px) saturate(1.18) contrast(1.1);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(-360deg) scale(1);
+                filter: blur(20px) saturate(1.1) contrast(1.05);
+            }
+        }
+
+        .figma-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0 16px;
+            height: 40px;
+            background: linear-gradient(to right, #8057FF, #D84E76);
+            border-radius: 6px;
+            box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1),
+                        inset 0px 4px 3px 0px rgba(255, 255, 255, 0.25),
+                        inset 0px -4px 4px 0px rgba(0, 0, 0, 0.1);
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .figma-button:hover {
+            opacity: 0.9;
+        }
+
+        .figma-button-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .figma-button-text {
+            white-space: nowrap;
+            line-height: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+        }
+
+        .demo-item {
+            text-align: left;
+        }
+
+        .demo-item h3 {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        /* Proposal 1: AI Gradient Sweep */
+        .ai-shimmer-1 {
+            width: 164px;
+            height: 92px;
+            background: linear-gradient(135deg, #8057FF 0%, #D84E76 100%);
+            background-size: 200% 100%;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            animation: ai-sweep 2s ease-in-out infinite;
+        }
+
+        @keyframes ai-sweep {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .ai-shimmer-1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.4) 50%,
+                transparent 100%
+            );
+            animation: ai-sweep-overlay 2s ease-in-out infinite;
+        }
+
+        @keyframes ai-sweep-overlay {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Proposal 2: AI Pulsing Gradient */
+        .ai-shimmer-2 {
+            width: 164px;
+            height: 92px;
+            background: linear-gradient(135deg, #8057FF 0%, #D84E76 50%, #8057FF 100%);
+            background-size: 200% 200%;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            animation: ai-pulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes ai-pulse {
+            0%, 100% {
+                background-position: 0% 50%;
+                filter: brightness(1) saturate(1);
+            }
+            50% {
+                background-position: 100% 50%;
+                filter: brightness(1.2) saturate(1.3);
+            }
+        }
+
+        .ai-shimmer-2::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                circle at center,
+                rgba(255, 255, 255, 0.3) 0%,
+                transparent 70%
+            );
+            animation: ai-pulse-glow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes ai-pulse-glow {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Proposal 3: AI Diagonal Wave */
+        .ai-shimmer-3 {
+            width: 164px;
+            height: 92px;
+            background: linear-gradient(45deg, #8057FF 0%, #D84E76 25%, #8057FF 50%, #D84E76 75%, #8057FF 100%);
+            background-size: 300% 300%;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            animation: ai-diagonal 3s ease-in-out infinite;
+        }
+
+        @keyframes ai-diagonal {
+            0% {
+                background-position: 0% 0%;
+            }
+            25% {
+                background-position: 100% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+            100% {
+                background-position: 0% 0%;
+            }
+        }
+
+        .ai-shimmer-3::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 70%
+            );
+            animation: ai-diagonal-sweep 3s linear infinite;
+        }
+
+        @keyframes ai-diagonal-sweep {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* Proposal 4: AI Radial Pulse */
+        .ai-shimmer-4 {
+            width: 164px;
+            height: 92px;
+            background: linear-gradient(135deg, #8057FF 0%, #D84E76 100%);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-shimmer-4::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(
+                circle,
+                rgba(255, 255, 255, 0.6) 0%,
+                rgba(255, 255, 255, 0.3) 40%,
+                transparent 70%
+            );
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: ai-radial-pulse 2s ease-out infinite;
+        }
+
+        @keyframes ai-radial-pulse {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+            }
+        }
+
+        .ai-shimmer-4::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(128, 87, 255, 0.8) 0%,
+                rgba(216, 78, 118, 0.8) 50%,
+                rgba(128, 87, 255, 0.8) 100%
+            );
+            background-size: 200% 200%;
+            animation: ai-radial-gradient 3s ease-in-out infinite;
+        }
+
+        @keyframes ai-radial-gradient {
+            0%, 100% {
+                background-position: 0% 50%;
+                opacity: 0.6;
+            }
+            50% {
+                background-position: 100% 50%;
+                opacity: 1;
+            }
+        }
+
+        /* Proposal 5: AI BlobPaint Animation */
+        .ai-shimmer-5 {
+            width: 164px;
+            height: 92px;
+            background: linear-gradient(135deg, #8057FF 0%, #D84E76 25%, #8057FF 50%, #D84E76 75%, #8057FF 100%);
+            background-size: 200% 200%;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            --blobDelay: -1.05s;
+        }
+
+        .ai-shimmer-5::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.15) 0%,
+                rgba(255, 255, 255, 0.35) 20%,
+                rgba(255, 255, 255, 0.55) 40%,
+                rgba(255, 255, 255, 0.65) 50%,
+                rgba(255, 255, 255, 0.55) 60%,
+                rgba(255, 255, 255, 0.35) 80%,
+                rgba(255, 255, 255, 0.15) 100%
+            );
+            background-size: 200% 200%;
+            animation: ai-blobPaint 2.5s ease-in-out infinite;
+            animation-delay: var(--blobDelay);
+            filter: saturate(1.05) contrast(1.03);
+        }
+
+        @keyframes ai-blobPaint {
+            0% {
+                background-position-x: 0%;
+                background-position-y: 0%;
+                filter: saturate(1.05) contrast(1.03);
+            }
+            20% {
+                background-position-x: 44.1168%;
+                background-position-y: 36.8234%;
+                filter: saturate(1.05608) contrast(1.03565);
+            }
+            40% {
+                background-position-x: 48.1956%;
+                background-position-y: 49.5299%;
+                filter: saturate(1.05274) contrast(1.03365);
+            }
+            60% {
+                background-position-x: 49.0864%;
+                background-position-y: 50.9136%;
+                filter: saturate(1.06333) contrast(1.04);
+            }
+            80% {
+                background-position-x: 51.2345%;
+                background-position-y: 48.7655%;
+                filter: saturate(1.06494) contrast(1.04096);
+            }
+            100% {
+                background-position-x: 100%;
+                background-position-y: 100%;
+                filter: saturate(1.05) contrast(1.03);
+            }
+        }
+
+        /* Proposal 6: Two Blobs Clockwise - Organic Movement */
+        .ai-shimmer-6 {
+            width: 164px;
+            height: 92px;
+            background: #8057FF;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-shimmer-6::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #8057FF 0%, rgba(128, 87, 255, 0.8) 25%, rgba(128, 87, 255, 0.5) 45%, rgba(128, 87, 255, 0.3) 60%, rgba(128, 87, 255, 0.15) 75%, transparent 90%);
+            border-radius: 50%;
+            filter: blur(35px);
+            animation: blob-clockwise-1 4s ease-in-out infinite;
+        }
+
+        .ai-shimmer-6::after {
+            content: '';
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, #D84E76 0%, rgba(216, 78, 118, 0.8) 25%, rgba(216, 78, 118, 0.5) 45%, rgba(216, 78, 118, 0.3) 60%, rgba(216, 78, 118, 0.15) 75%, transparent 90%);
+            border-radius: 50%;
+            filter: blur(35px);
+            animation: blob-clockwise-2 4s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+
+        @keyframes blob-clockwise-1 {
+            0% {
+                top: 20%;
+                left: 20%;
+                transform: scale(1.3) rotate(0deg);
+                filter: blur(35px) saturate(1.1) contrast(1.05);
+            }
+            25% {
+                top: 10%;
+                left: 60%;
+                transform: scale(1.5) rotate(90deg);
+                filter: blur(37px) saturate(1.2) contrast(1.1);
+            }
+            50% {
+                top: 50%;
+                left: 70%;
+                transform: scale(1.2) rotate(180deg);
+                filter: blur(33px) saturate(1.15) contrast(1.08);
+            }
+            75% {
+                top: 70%;
+                left: 30%;
+                transform: scale(1.4) rotate(270deg);
+                filter: blur(36px) saturate(1.18) contrast(1.12);
+            }
+            100% {
+                top: 20%;
+                left: 20%;
+                transform: scale(1.3) rotate(360deg);
+                filter: blur(35px) saturate(1.1) contrast(1.05);
+            }
+        }
+
+        @keyframes blob-clockwise-2 {
+            0% {
+                top: 60%;
+                left: 60%;
+                transform: scale(1.4) rotate(0deg);
+                filter: blur(35px) saturate(1.15) contrast(1.08);
+            }
+            25% {
+                top: 70%;
+                left: 20%;
+                transform: scale(1.2) rotate(90deg);
+                filter: blur(33px) saturate(1.1) contrast(1.05);
+            }
+            50% {
+                top: 30%;
+                left: 10%;
+                transform: scale(1.5) rotate(180deg);
+                filter: blur(37px) saturate(1.2) contrast(1.1);
+            }
+            75% {
+                top: 10%;
+                left: 50%;
+                transform: scale(1.3) rotate(270deg);
+                filter: blur(36px) saturate(1.18) contrast(1.12);
+            }
+            100% {
+                top: 60%;
+                left: 60%;
+                transform: scale(1.4) rotate(360deg);
+                filter: blur(35px) saturate(1.15) contrast(1.08);
+            }
+        }
+
+        /* Proposal 7: Two Blobs Clockwise - Fluid Organic Movement */
+        .ai-shimmer-7 {
+            width: 164px;
+            height: 92px;
+            background: #D84E76;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-shimmer-7::before {
+            content: '';
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(
+                circle at 30% 30%,
+                #8057FF 0%,
+                rgba(128, 87, 255, 0.85) 25%,
+                rgba(128, 87, 255, 0.6) 45%,
+                rgba(128, 87, 255, 0.4) 60%,
+                rgba(128, 87, 255, 0.2) 75%,
+                rgba(128, 87, 255, 0.1) 85%,
+                transparent 95%
+            );
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: blob-organic-1 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .ai-shimmer-7::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(
+                circle at 70% 70%,
+                #D84E76 0%,
+                rgba(216, 78, 118, 0.85) 25%,
+                rgba(216, 78, 118, 0.6) 45%,
+                rgba(216, 78, 118, 0.4) 60%,
+                rgba(216, 78, 118, 0.2) 75%,
+                rgba(216, 78, 118, 0.1) 85%,
+                transparent 95%
+            );
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: blob-organic-2 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            animation-delay: -2.5s;
+        }
+
+        @keyframes blob-organic-1 {
+            0% {
+                top: 15%;
+                left: 15%;
+                transform: scale(1.4) translate(0, 0) rotate(0deg);
+                filter: blur(40px) saturate(1.05) contrast(1.03);
+            }
+            20% {
+                top: 5%;
+                left: 45%;
+                transform: scale(1.6) translate(5px, -3px) rotate(72deg);
+                filter: blur(42px) saturate(1.15) contrast(1.08);
+            }
+            40% {
+                top: 25%;
+                left: 75%;
+                transform: scale(1.3) translate(-3px, 8px) rotate(144deg);
+                filter: blur(38px) saturate(1.12) contrast(1.06);
+            }
+            60% {
+                top: 65%;
+                left: 80%;
+                transform: scale(1.5) translate(8px, 5px) rotate(216deg);
+                filter: blur(41px) saturate(1.18) contrast(1.1);
+            }
+            80% {
+                top: 75%;
+                left: 35%;
+                transform: scale(1.35) translate(-5px, -8px) rotate(288deg);
+                filter: blur(39px) saturate(1.1) contrast(1.05);
+            }
+            100% {
+                top: 15%;
+                left: 15%;
+                transform: scale(1.4) translate(0, 0) rotate(360deg);
+                filter: blur(40px) saturate(1.05) contrast(1.03);
+            }
+        }
+
+        @keyframes blob-organic-2 {
+            0% {
+                top: 65%;
+                left: 65%;
+                transform: scale(1.5) translate(0, 0) rotate(0deg);
+                filter: blur(40px) saturate(1.12) contrast(1.06);
+            }
+            20% {
+                top: 75%;
+                left: 25%;
+                transform: scale(1.35) translate(-8px, 5px) rotate(72deg);
+                filter: blur(38px) saturate(1.08) contrast(1.04);
+            }
+            40% {
+                top: 45%;
+                left: 5%;
+                transform: scale(1.6) translate(3px, -5px) rotate(144deg);
+                filter: blur(42px) saturate(1.2) contrast(1.12);
+            }
+            60% {
+                top: 10%;
+                left: 20%;
+                transform: scale(1.4) translate(-5px, 8px) rotate(216deg);
+                filter: blur(41px) saturate(1.15) contrast(1.09);
+            }
+            80% {
+                top: 5%;
+                left: 60%;
+                transform: scale(1.45) translate(8px, -3px) rotate(288deg);
+                filter: blur(39px) saturate(1.1) contrast(1.05);
+            }
+            100% {
+                top: 65%;
+                left: 65%;
+                transform: scale(1.5) translate(0, 0) rotate(360deg);
+                filter: blur(40px) saturate(1.12) contrast(1.06);
+            }
+        }
+
+        /* Proposal 8: Two Blobs Clockwise - Enhanced Contrast (Copy of 6) */
+        .ai-shimmer-8 {
+            width: 164px;
+            height: 92px;
+            background: #8057FF;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-shimmer-8::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #8057FF 0%, rgba(128, 87, 255, 0.95) 20%, rgba(128, 87, 255, 0.7) 35%, rgba(128, 87, 255, 0.4) 50%, transparent 65%);
+            border-radius: 50%;
+            filter: blur(35px);
+            animation: blob-clockwise-1-8 4s ease-in-out infinite;
+        }
+
+        .ai-shimmer-8::after {
+            content: '';
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, #D84E76 0%, rgba(216, 78, 118, 0.95) 20%, rgba(216, 78, 118, 0.7) 35%, rgba(216, 78, 118, 0.4) 50%, transparent 65%);
+            border-radius: 50%;
+            filter: blur(35px);
+            animation: blob-clockwise-2-8 4s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+
+        @keyframes blob-clockwise-1-8 {
+            0% {
+                top: 20%;
+                left: 20%;
+                transform: scale(1.3) rotate(0deg);
+                filter: blur(35px) saturate(1.2) contrast(1.15);
+            }
+            25% {
+                top: 10%;
+                left: 60%;
+                transform: scale(1.5) rotate(90deg);
+                filter: blur(37px) saturate(1.3) contrast(1.2);
+            }
+            50% {
+                top: 50%;
+                left: 70%;
+                transform: scale(1.2) rotate(180deg);
+                filter: blur(33px) saturate(1.25) contrast(1.18);
+            }
+            75% {
+                top: 70%;
+                left: 30%;
+                transform: scale(1.4) rotate(270deg);
+                filter: blur(36px) saturate(1.28) contrast(1.22);
+            }
+            100% {
+                top: 20%;
+                left: 20%;
+                transform: scale(1.3) rotate(360deg);
+                filter: blur(35px) saturate(1.2) contrast(1.15);
+            }
+        }
+
+        @keyframes blob-clockwise-2-8 {
+            0% {
+                top: 60%;
+                left: 60%;
+                transform: scale(1.4) rotate(0deg);
+                filter: blur(35px) saturate(1.25) contrast(1.18);
+            }
+            25% {
+                top: 70%;
+                left: 20%;
+                transform: scale(1.2) rotate(90deg);
+                filter: blur(33px) saturate(1.2) contrast(1.15);
+            }
+            50% {
+                top: 30%;
+                left: 10%;
+                transform: scale(1.5) rotate(180deg);
+                filter: blur(37px) saturate(1.3) contrast(1.2);
+            }
+            75% {
+                top: 10%;
+                left: 50%;
+                transform: scale(1.3) rotate(270deg);
+                filter: blur(36px) saturate(1.28) contrast(1.22);
+            }
+            100% {
+                top: 60%;
+                left: 60%;
+                transform: scale(1.4) rotate(360deg);
+                filter: blur(35px) saturate(1.25) contrast(1.18);
+            }
+        }
+
+        /* Proposal 9: Two Blobs Clockwise - Enhanced Contrast (Copy of 7) */
+        .ai-shimmer-9 {
+            width: 164px;
+            height: 92px;
+            background: #D84E76;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-shimmer-9::before {
+            content: '';
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(
+                circle at 30% 30%,
+                #8057FF 0%,
+                rgba(128, 87, 255, 0.95) 20%,
+                rgba(128, 87, 255, 0.75) 35%,
+                rgba(128, 87, 255, 0.5) 50%,
+                transparent 70%
+            );
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: blob-organic-1-9 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .ai-shimmer-9::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(
+                circle at 70% 70%,
+                #D84E76 0%,
+                rgba(216, 78, 118, 0.95) 20%,
+                rgba(216, 78, 118, 0.75) 35%,
+                rgba(216, 78, 118, 0.5) 50%,
+                transparent 70%
+            );
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: blob-organic-2-9 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            animation-delay: -2.5s;
+        }
+
+        @keyframes blob-organic-1-9 {
+            0% {
+                top: 15%;
+                left: 15%;
+                transform: scale(1.4) translate(0, 0) rotate(0deg);
+                filter: blur(40px) saturate(1.15) contrast(1.13);
+            }
+            20% {
+                top: 5%;
+                left: 45%;
+                transform: scale(1.6) translate(5px, -3px) rotate(72deg);
+                filter: blur(42px) saturate(1.25) contrast(1.18);
+            }
+            40% {
+                top: 25%;
+                left: 75%;
+                transform: scale(1.3) translate(-3px, 8px) rotate(144deg);
+                filter: blur(38px) saturate(1.22) contrast(1.16);
+            }
+            60% {
+                top: 65%;
+                left: 80%;
+                transform: scale(1.5) translate(8px, 5px) rotate(216deg);
+                filter: blur(41px) saturate(1.28) contrast(1.2);
+            }
+            80% {
+                top: 75%;
+                left: 35%;
+                transform: scale(1.35) translate(-5px, -8px) rotate(288deg);
+                filter: blur(39px) saturate(1.2) contrast(1.15);
+            }
+            100% {
+                top: 15%;
+                left: 15%;
+                transform: scale(1.4) translate(0, 0) rotate(360deg);
+                filter: blur(40px) saturate(1.15) contrast(1.13);
+            }
+        }
+
+        @keyframes blob-organic-2-9 {
+            0% {
+                top: 65%;
+                left: 65%;
+                transform: scale(1.5) translate(0, 0) rotate(0deg);
+                filter: blur(40px) saturate(1.22) contrast(1.16);
+            }
+            20% {
+                top: 75%;
+                left: 25%;
+                transform: scale(1.35) translate(-8px, 5px) rotate(72deg);
+                filter: blur(38px) saturate(1.18) contrast(1.14);
+            }
+            40% {
+                top: 45%;
+                left: 5%;
+                transform: scale(1.6) translate(3px, -5px) rotate(144deg);
+                filter: blur(42px) saturate(1.3) contrast(1.22);
+            }
+            60% {
+                top: 10%;
+                left: 20%;
+                transform: scale(1.4) translate(-5px, 8px) rotate(216deg);
+                filter: blur(41px) saturate(1.25) contrast(1.19);
+            }
+            80% {
+                top: 5%;
+                left: 60%;
+                transform: scale(1.45) translate(8px, -3px) rotate(288deg);
+                filter: blur(39px) saturate(1.2) contrast(1.15);
+            }
+            100% {
+                top: 65%;
+                left: 65%;
+                transform: scale(1.5) translate(0, 0) rotate(360deg);
+                filter: blur(40px) saturate(1.22) contrast(1.16);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button class="figma-button">
+                <img src="http://localhost:3845/assets/a09c476882eac9447dadcbbd574cb727847283ca.svg" alt="AI Icon" class="figma-button-icon" />
+                <span class="figma-button-text">Generate with AI</span>
+            </button>
+        </div>
+        <h1>Thumbnail Shimmering Animation</h1>
+        <div class="demo-grid">
+            <div class="demo-item">
+                <h3>Basic Shimmer</h3>
+                <div class="frame-skeleton"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v0: Enhanced Shimmer</h3>
+                <div class="frame-skeleton-enhanced"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v1: Gradient Sweep</h3>
+                <div class="ai-shimmer-1"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v2: Pulsing Gradient</h3>
+                <div class="ai-shimmer-2"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v3: Diagonal Wave</h3>
+                <div class="ai-shimmer-3"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v4: Radial Pulse</h3>
+                <div class="ai-shimmer-4"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v5: BlobPaint</h3>
+                <div class="ai-shimmer-5"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v6: Two Blobs Clockwise</h3>
+                <div class="ai-shimmer-6"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v7: Organic Blob</h3>
+                <div class="ai-shimmer-7"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v8: Two Blobs Enhanced</h3>
+                <div class="ai-shimmer-8"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v9: Organic Blob Enhanced</h3>
+                <div class="ai-shimmer-9"></div>
+            </div>
+            <div class="demo-item">
+                <h3>v10: Enhanced Shimmer</h3>
+                <div class="ai-shimmer-10"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

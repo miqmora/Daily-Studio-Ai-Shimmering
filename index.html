@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thumbnail Shimmering Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        /* Enhanced version with blob rotating anti-clockwise */
+        .frame-skeleton-enhanced {
+            width: 164px;
+            height: 92px;
+            background: #e8d5ff;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .frame-skeleton-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(
+                circle at 30% 30%,
+                #b891ff 0%,
+                rgba(184, 145, 255, 0.8) 25%,
+                rgba(184, 145, 255, 0.5) 45%,
+                rgba(184, 145, 255, 0.3) 60%,
+                transparent 75%
+            );
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(20px);
+            animation: blob-rotate-counterclockwise 3s ease-in-out infinite;
+        }
+
+        @keyframes blob-rotate-counterclockwise {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) scale(1);
+                filter: blur(20px) saturate(1.1) contrast(1.05);
+            }
+            25% {
+                transform: translate(-50%, -50%) rotate(-90deg) scale(1.1);
+                filter: blur(22px) saturate(1.15) contrast(1.08);
+            }
+            50% {
+                transform: translate(-50%, -50%) rotate(-180deg) scale(0.95);
+                filter: blur(18px) saturate(1.12) contrast(1.06);
+            }
+            75% {
+                transform: translate(-50%, -50%) rotate(-270deg) scale(1.05);
+                filter: blur(21px) saturate(1.18) contrast(1.1);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(-360deg) scale(1);
+                filter: blur(20px) saturate(1.1) contrast(1.05);
+            }
+        }
+
+        /* v10: Enhanced Shimmer with AI colors */
+        .ai-shimmer-10 {
+            width: 164px;
+            height: 92px;
+            background: rgba(216, 78, 118, 0.5);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-shimmer-10::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(
+                circle at 30% 30%,
+                rgba(128, 87, 255, 0.75) 0%,
+                rgba(128, 87, 255, 0.6) 25%,
+                rgba(128, 87, 255, 0.375) 45%,
+                rgba(128, 87, 255, 0.225) 60%,
+                transparent 75%
+            );
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(20px);
+            animation: blob-rotate-counterclockwise-10 3s ease-in-out infinite;
+        }
+
+        @keyframes blob-rotate-counterclockwise-10 {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) scale(1);
+                filter: blur(20px) saturate(1.1) contrast(1.05);
+            }
+            25% {
+                transform: translate(-50%, -50%) rotate(-90deg) scale(1.1);
+                filter: blur(22px) saturate(1.15) contrast(1.08);
+            }
+            50% {
+                transform: translate(-50%, -50%) rotate(-180deg) scale(0.95);
+                filter: blur(18px) saturate(1.12) contrast(1.06);
+            }
+            75% {
+                transform: translate(-50%, -50%) rotate(-270deg) scale(1.05);
+                filter: blur(21px) saturate(1.18) contrast(1.1);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(-360deg) scale(1);
+                filter: blur(20px) saturate(1.1) contrast(1.05);
+            }
+        }
+
+        .figma-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0 16px;
+            height: 40px;
+            background: linear-gradient(to right, #8057FF, #D84E76);
+            border-radius: 6px;
+            box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.1),
+                        inset 0px 4px 3px 0px rgba(255, 255, 255, 0.25),
+                        inset 0px -4px 4px 0px rgba(0, 0, 0, 0.1);
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .figma-button:hover {
+            opacity: 0.9;
+        }
+
+        .figma-button-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .figma-button-text {
+            white-space: nowrap;
+            line-height: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .demo-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 800px;
+        }
+
+        .demo-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            row-gap: 10px;
+            column-gap: 30px;
+        }
+
+        .demo-row h3 {
+            grid-column: 1 / -1;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .row-radio {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .controls-panel {
+            grid-column: 1 / -1;
+            display: none;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            gap: 20px;
+        }
+
+        .controls-panel.active {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .control-input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .control-input:focus {
+            outline: none;
+            border-color: #8057FF;
+            box-shadow: 0 0 0 2px rgba(128, 87, 255, 0.1);
+        }
+
+        .speed-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .speed-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #8057FF;
+            cursor: pointer;
+        }
+
+        .speed-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #8057FF;
+            cursor: pointer;
+            border: none;
+        }
+
+        .speed-value {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .direction-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .direction-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .direction-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .direction-btn.active {
+            background: #8057FF;
+            color: white;
+            border-color: #8057FF;
+        }
+
+        .size-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .size-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #8057FF;
+            cursor: pointer;
+        }
+
+        .size-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #8057FF;
+            cursor: pointer;
+            border: none;
+        }
+
+        .size-value {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .color-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #8057FF;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: white;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(20px);
+        }
+
+        .toggle-label {
+            font-size: 12px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .colors-section {
+            grid-column: 1 / -1;
+            margin-top: 10px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .colors-section-title {
+            font-size: 12px;
+            font-weight: 500;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .colors-section-title:hover {
+            color: #8057FF;
+        }
+
+        .colors-chevron {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            transition: transform 0.2s ease;
+            margin-left: 8px;
+        }
+
+        .colors-section.collapsed .colors-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .colors-section.collapsed {
+            height: 32px;
+        }
+
+        .colors-content {
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            max-height: 1000px;
+            opacity: 1;
+        }
+
+        .colors-section.collapsed .colors-content {
+            max-height: 0;
+            opacity: 0;
+            margin-bottom: 0;
+        }
+
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .color-preview {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            flex-shrink: 0;
+        }
+
+        .color-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .color-name {
+            font-size: 11px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .color-value {
+            font-size: 10px;
+            color: #999;
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+        }
+
+        .transparency-slider {
+            width: 100%;
+            height: 4px;
+            border-radius: 2px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+            margin-top: 4px;
+        }
+
+        .transparency-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #8057FF;
+            cursor: pointer;
+        }
+
+        .transparency-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #8057FF;
+            cursor: pointer;
+            border: none;
+        }
+
+        .transparency-value {
+            font-size: 10px;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        .demo-item {
+            text-align: left;
+        }
+
+        .demo-item h3 {
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        /* Proposal 8: Two Blobs Clockwise - Enhanced Contrast (Copy of 6) */
+        .ai-shimmer-8 {
+            width: 164px;
+            height: 92px;
+            background: #8057FF;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-shimmer-8::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #8057FF 0%, rgba(128, 87, 255, 0.95) 20%, rgba(128, 87, 255, 0.7) 35%, rgba(128, 87, 255, 0.4) 50%, transparent 65%);
+            border-radius: 50%;
+            filter: blur(35px);
+            animation: blob-clockwise-1-8 4s ease-in-out infinite;
+        }
+
+        .ai-shimmer-8::after {
+            content: '';
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, #D84E76 0%, rgba(216, 78, 118, 0.95) 20%, rgba(216, 78, 118, 0.7) 35%, rgba(216, 78, 118, 0.4) 50%, transparent 65%);
+            border-radius: 50%;
+            filter: blur(35px);
+            animation: blob-clockwise-2-8 4s ease-in-out infinite;
+            animation-delay: -2s;
+        }
+
+        @keyframes blob-clockwise-1-8 {
+            0% {
+                top: 20%;
+                left: 20%;
+                transform: scale(1.3) rotate(0deg);
+                filter: blur(35px) saturate(1.2) contrast(1.15);
+            }
+            25% {
+                top: 10%;
+                left: 60%;
+                transform: scale(1.5) rotate(90deg);
+                filter: blur(37px) saturate(1.3) contrast(1.2);
+            }
+            50% {
+                top: 50%;
+                left: 70%;
+                transform: scale(1.2) rotate(180deg);
+                filter: blur(33px) saturate(1.25) contrast(1.18);
+            }
+            75% {
+                top: 70%;
+                left: 30%;
+                transform: scale(1.4) rotate(270deg);
+                filter: blur(36px) saturate(1.28) contrast(1.22);
+            }
+            100% {
+                top: 20%;
+                left: 20%;
+                transform: scale(1.3) rotate(360deg);
+                filter: blur(35px) saturate(1.2) contrast(1.15);
+            }
+        }
+
+        @keyframes blob-clockwise-2-8 {
+            0% {
+                top: 60%;
+                left: 60%;
+                transform: scale(1.4) rotate(0deg);
+                filter: blur(35px) saturate(1.25) contrast(1.18);
+            }
+            25% {
+                top: 70%;
+                left: 20%;
+                transform: scale(1.2) rotate(90deg);
+                filter: blur(33px) saturate(1.2) contrast(1.15);
+            }
+            50% {
+                top: 30%;
+                left: 10%;
+                transform: scale(1.5) rotate(180deg);
+                filter: blur(37px) saturate(1.3) contrast(1.2);
+            }
+            75% {
+                top: 10%;
+                left: 50%;
+                transform: scale(1.3) rotate(270deg);
+                filter: blur(36px) saturate(1.28) contrast(1.22);
+            }
+            100% {
+                top: 60%;
+                left: 60%;
+                transform: scale(1.4) rotate(360deg);
+                filter: blur(35px) saturate(1.25) contrast(1.18);
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 20px; display: none;">
+            <button class="figma-button">
+                <img src="http://localhost:3845/assets/a09c476882eac9447dadcbbd574cb727847283ca.svg" alt="AI Icon" class="figma-button-icon" />
+                <span class="figma-button-text">Generate with AI</span>
+            </button>
+        </div>
+        <h1>Thumbnail Shimmering Animation</h1>
+        <div class="demo-grid">
+            <div class="demo-row" data-row="0">
+                <h3>
+                    <input type="radio" name="row-select" class="row-radio" value="0" id="row-0" checked>
+                    <label for="row-0">Animation A</label>
+                </h3>
+                <div class="controls-panel active" data-controls="0">
+                    <div class="control-group">
+                        <label class="control-label">Speed</label>
+                        <input type="range" class="speed-slider" min="0.5" max="3" step="0.1" value="1" data-speed="0">
+                        <div class="speed-value">1.0x</div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Direction</label>
+                        <div class="direction-buttons">
+                            <button class="direction-btn active" data-direction="normal" data-row="0">Left</button>
+                            <button class="direction-btn" data-direction="reverse" data-row="0">Right</button>
+                            <button class="direction-btn" data-direction="random" data-row="0">Random</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Size of Blob</label>
+                        <input type="range" class="size-slider" min="50" max="400" step="10" value="200" data-size="0">
+                        <div class="size-value">200px</div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Swap Colors</label>
+                        <div class="color-toggle">
+                            <div class="toggle-switch" data-color-toggle="0"></div>
+                            <span class="toggle-label">Swap blob & background</span>
+                        </div>
+                    </div>
+                    <div class="colors-section collapsed">
+                        <div class="colors-section-title" data-toggle-colors="0">
+                            Colors
+                            <svg class="colors-chevron" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="colors-content">
+                        <div class="color-item">
+                            <div class="color-preview" style="background: #e8d5ff;" data-color-preview="0-bg"></div>
+                            <div class="color-info">
+                                <div class="color-name">Background</div>
+                                <div class="color-value" data-color-value="0-bg">#e8d5ff</div>
+                                <input type="range" class="transparency-slider" min="0" max="100" step="1" value="100" data-transparency="0-bg">
+                                <div class="transparency-value" data-transparency-value="0-bg">100%</div>
+                            </div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-preview" style="background: #b891ff;" data-color-preview="0-blob"></div>
+                            <div class="color-info">
+                                <div class="color-name">Blob</div>
+                                <div class="color-value" data-color-value="0-blob">#b891ff</div>
+                                <input type="range" class="transparency-slider" min="0" max="100" step="1" value="100" data-transparency="0-blob">
+                                <div class="transparency-value" data-transparency-value="0-blob">100%</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-item">
+                    <div class="frame-skeleton-enhanced anim-target" data-row="0"></div>
+                </div>
+                <div class="demo-item">
+                    <div class="frame-skeleton-enhanced anim-target" data-row="0"></div>
+                </div>
+                <div class="demo-item">
+                    <div class="frame-skeleton-enhanced anim-target" data-row="0"></div>
+                </div>
+            </div>
+            <div class="demo-row" data-row="1">
+                <h3>
+                    <input type="radio" name="row-select" class="row-radio" value="1" id="row-1">
+                    <label for="row-1">Animation B</label>
+                </h3>
+                <div class="controls-panel" data-controls="1">
+                    <div class="control-group">
+                        <label class="control-label">Speed</label>
+                        <input type="range" class="speed-slider" min="0.5" max="3" step="0.1" value="1" data-speed="1">
+                        <div class="speed-value">1.0x</div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Direction</label>
+                        <div class="direction-buttons">
+                            <button class="direction-btn active" data-direction="normal" data-row="1">Left</button>
+                            <button class="direction-btn" data-direction="reverse" data-row="1">Right</button>
+                            <button class="direction-btn" data-direction="random" data-row="1">Random</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Size of Blob</label>
+                        <input type="range" class="size-slider" min="50" max="400" step="10" value="300" data-size="1">
+                        <div class="size-value">300px</div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Swap Colors</label>
+                        <div class="color-toggle">
+                            <div class="toggle-switch" data-color-toggle="1"></div>
+                            <span class="toggle-label">Swap blob & background</span>
+                        </div>
+                    </div>
+                    <div class="colors-section collapsed">
+                        <div class="colors-section-title" data-toggle-colors="1">
+                            Colors
+                            <svg class="colors-chevron" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="colors-content">
+                        <div class="color-item">
+                            <div class="color-preview" style="background: #8057FF;" data-color-preview="1-bg"></div>
+                            <div class="color-info">
+                                <div class="color-name">Background</div>
+                                <div class="color-value" data-color-value="1-bg">#8057FF</div>
+                                <input type="range" class="transparency-slider" min="0" max="100" step="1" value="100" data-transparency="1-bg">
+                                <div class="transparency-value" data-transparency-value="1-bg">100%</div>
+                            </div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-preview" style="background: #8057FF;" data-color-preview="1-blob1"></div>
+                            <div class="color-info">
+                                <div class="color-name">Blob 1</div>
+                                <div class="color-value" data-color-value="1-blob1">#8057FF</div>
+                                <input type="range" class="transparency-slider" min="0" max="100" step="1" value="100" data-transparency="1-blob1">
+                                <div class="transparency-value" data-transparency-value="1-blob1">100%</div>
+                            </div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-preview" style="background: #D84E76;" data-color-preview="1-blob2"></div>
+                            <div class="color-info">
+                                <div class="color-name">Blob 2</div>
+                                <div class="color-value" data-color-value="1-blob2">#D84E76</div>
+                                <input type="range" class="transparency-slider" min="0" max="100" step="1" value="100" data-transparency="1-blob2">
+                                <div class="transparency-value" data-transparency-value="1-blob2">100%</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-item">
+                    <div class="ai-shimmer-8 anim-target" data-row="1"></div>
+                </div>
+                <div class="demo-item">
+                    <div class="ai-shimmer-8 anim-target" data-row="1"></div>
+                </div>
+                <div class="demo-item">
+                    <div class="ai-shimmer-8 anim-target" data-row="1"></div>
+                </div>
+            </div>
+            <div class="demo-row" data-row="2">
+                <h3>
+                    <input type="radio" name="row-select" class="row-radio" value="2" id="row-2">
+                    <label for="row-2">Animation C</label>
+                </h3>
+                <div class="controls-panel" data-controls="2">
+                    <div class="control-group">
+                        <label class="control-label">Speed</label>
+                        <input type="range" class="speed-slider" min="0.5" max="3" step="0.1" value="1" data-speed="2">
+                        <div class="speed-value">1.0x</div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Direction</label>
+                        <div class="direction-buttons">
+                            <button class="direction-btn active" data-direction="normal" data-row="2">Left</button>
+                            <button class="direction-btn" data-direction="reverse" data-row="2">Right</button>
+                            <button class="direction-btn" data-direction="random" data-row="2">Random</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Size of Blob</label>
+                        <input type="range" class="size-slider" min="50" max="400" step="10" value="200" data-size="2">
+                        <div class="size-value">200px</div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Swap Colors</label>
+                        <div class="color-toggle">
+                            <div class="toggle-switch" data-color-toggle="2"></div>
+                            <span class="toggle-label">Swap blob & background</span>
+                        </div>
+                    </div>
+                    <div class="colors-section collapsed">
+                        <div class="colors-section-title" data-toggle-colors="2">
+                            Colors
+                            <svg class="colors-chevron" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="colors-content">
+                        <div class="color-item">
+                            <div class="color-preview" style="background: rgba(216, 78, 118, 0.5);" data-color-preview="2-bg"></div>
+                            <div class="color-info">
+                                <div class="color-name">Background</div>
+                                <div class="color-value" data-color-value="2-bg">rgba(216, 78, 118, 0.5)</div>
+                                <input type="range" class="transparency-slider" min="0" max="100" step="1" value="50" data-transparency="2-bg">
+                                <div class="transparency-value" data-transparency-value="2-bg">50%</div>
+                            </div>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-preview" style="background: rgba(128, 87, 255, 0.75);" data-color-preview="2-blob"></div>
+                            <div class="color-info">
+                                <div class="color-name">Blob</div>
+                                <div class="color-value" data-color-value="2-blob">rgba(128, 87, 255, 0.75)</div>
+                                <input type="range" class="transparency-slider" min="0" max="100" step="1" value="75" data-transparency="2-blob">
+                                <div class="transparency-value" data-transparency-value="2-blob">75%</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-item">
+                    <div class="ai-shimmer-10 anim-target" data-row="2"></div>
+                </div>
+                <div class="demo-item">
+                    <div class="ai-shimmer-10 anim-target" data-row="2"></div>
+                </div>
+                <div class="demo-item">
+                    <div class="ai-shimmer-10 anim-target" data-row="2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Animation base durations (in seconds)
+        const baseDurations = {
+            'frame-skeleton-enhanced': 3,
+            'ai-shimmer-8': 4,
+            'ai-shimmer-10': 3
+        };
+
+        // Store current state for each row
+        const rowState = {
+            0: { 
+                speed: 1, 
+                direction: 'normal', 
+                size: 200, 
+                type: 'frame-skeleton-enhanced', 
+                colorsSwapped: false,
+                transparency: { bg: 100, blob: 100 }
+            },
+            1: { 
+                speed: 1, 
+                direction: 'normal', 
+                size: 300, 
+                type: 'ai-shimmer-8', 
+                colorsSwapped: false,
+                transparency: { bg: 100, blob1: 100, blob2: 100 }
+            },
+            2: { 
+                speed: 1, 
+                direction: 'normal', 
+                size: 200, 
+                type: 'ai-shimmer-10', 
+                colorsSwapped: false,
+                transparency: { bg: 50, blob: 75 }
+            }
+        };
+
+        // Handle radio button selection
+        document.querySelectorAll('.row-radio').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const rowIndex = this.value;
+                // Hide all control panels
+                document.querySelectorAll('.controls-panel').forEach(panel => {
+                    panel.classList.remove('active');
+                });
+                // Show selected row's control panel
+                const selectedPanel = document.querySelector(`[data-controls="${rowIndex}"]`);
+                if (selectedPanel) {
+                    selectedPanel.classList.add('active');
+                }
+            });
+        });
+
+        // Handle speed slider
+        document.querySelectorAll('.speed-slider').forEach(slider => {
+            slider.addEventListener('input', function() {
+                const rowIndex = this.dataset.speed;
+                const speed = parseFloat(this.value);
+                rowState[rowIndex].speed = speed;
+                
+                // Update display
+                const valueDisplay = this.nextElementSibling;
+                valueDisplay.textContent = speed.toFixed(1) + 'x';
+                
+                // Apply speed to animations
+                applySpeedToRow(rowIndex, speed);
+            });
+        });
+
+        // Handle direction buttons
+        document.querySelectorAll('.direction-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const rowIndex = this.dataset.row;
+                const direction = this.dataset.direction;
+                
+                // Update button states
+                const buttons = document.querySelectorAll(`[data-row="${rowIndex}"].direction-btn`);
+                buttons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update state
+                rowState[rowIndex].direction = direction;
+                
+                // Apply direction to animations
+                applyDirectionToRow(rowIndex, direction);
+            });
+        });
+
+        // Handle size slider
+        document.querySelectorAll('.size-slider').forEach(slider => {
+            slider.addEventListener('input', function() {
+                const rowIndex = this.dataset.size;
+                const size = parseInt(this.value);
+                rowState[rowIndex].size = size;
+                
+                // Update display
+                const valueDisplay = this.nextElementSibling;
+                valueDisplay.textContent = size + 'px';
+                
+                // Apply size to animations
+                applySizeToRow(rowIndex, size);
+            });
+        });
+
+        // Handle color toggle
+        document.querySelectorAll('.toggle-switch').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const rowIndex = this.dataset.colorToggle;
+                rowState[rowIndex].colorsSwapped = !rowState[rowIndex].colorsSwapped;
+                
+                // Update toggle visual state
+                this.classList.toggle('active', rowState[rowIndex].colorsSwapped);
+                
+                // Update color previews
+                updateColorPreviewsAfterSwap(rowIndex);
+                
+                // Apply color swap
+                applyColorSwap(rowIndex, rowState[rowIndex].colorsSwapped);
+                
+                // Reapply transparency with swapped colors
+                const currentType = rowState[rowIndex].type;
+                if (currentType === 'frame-skeleton-enhanced') {
+                    applyTransparency(rowIndex, 'bg', rowState[rowIndex].transparency.bg);
+                    applyTransparency(rowIndex, 'blob', rowState[rowIndex].transparency.blob);
+                } else if (currentType === 'ai-shimmer-8') {
+                    applyTransparency(rowIndex, 'bg', rowState[rowIndex].transparency.bg);
+                    applyTransparency(rowIndex, 'blob1', rowState[rowIndex].transparency.blob1);
+                    applyTransparency(rowIndex, 'blob2', rowState[rowIndex].transparency.blob2);
+                } else if (currentType === 'ai-shimmer-10') {
+                    applyTransparency(rowIndex, 'bg', rowState[rowIndex].transparency.bg);
+                    applyTransparency(rowIndex, 'blob', rowState[rowIndex].transparency.blob);
+                }
+            });
+        });
+
+        // Update color previews after swap
+        function updateColorPreviewsAfterSwap(rowIndex) {
+            const currentType = rowState[rowIndex].type;
+            const swapped = rowState[rowIndex].colorsSwapped;
+            
+            if (currentType === 'frame-skeleton-enhanced') {
+                const bgColor = swapped ? '#b891ff' : '#e8d5ff';
+                const blobColor = swapped ? '#e8d5ff' : '#b891ff';
+                const bgPreview = document.querySelector(`[data-color-preview="${rowIndex}-bg"]`);
+                const blobPreview = document.querySelector(`[data-color-preview="${rowIndex}-blob"]`);
+                const bgValue = document.querySelector(`[data-color-value="${rowIndex}-bg"]`);
+                const blobValue = document.querySelector(`[data-color-value="${rowIndex}-blob"]`);
+                
+                if (bgPreview) bgPreview.style.background = bgColor;
+                if (blobPreview) blobPreview.style.background = blobColor;
+                if (bgValue) bgValue.textContent = bgColor;
+                if (blobValue) blobValue.textContent = blobColor;
+                
+                updateColorPreview(rowIndex, 'bg', rowState[rowIndex].transparency.bg);
+                updateColorPreview(rowIndex, 'blob', rowState[rowIndex].transparency.blob);
+            } else if (currentType === 'ai-shimmer-8') {
+                const bgColor = swapped ? '#D84E76' : '#8057FF';
+                const bgPreview = document.querySelector(`[data-color-preview="${rowIndex}-bg"]`);
+                const bgValue = document.querySelector(`[data-color-value="${rowIndex}-bg"]`);
+                
+                if (bgPreview) bgPreview.style.background = bgColor;
+                if (bgValue) bgValue.textContent = bgColor;
+                
+                updateColorPreview(rowIndex, 'bg', rowState[rowIndex].transparency.bg);
+                updateColorPreview(rowIndex, 'blob1', rowState[rowIndex].transparency.blob1);
+                updateColorPreview(rowIndex, 'blob2', rowState[rowIndex].transparency.blob2);
+            } else if (currentType === 'ai-shimmer-10') {
+                const bgColor = swapped ? 'rgba(128, 87, 255, 0.5)' : 'rgba(216, 78, 118, 0.5)';
+                const blobColor = swapped ? 'rgba(216, 78, 118, 0.75)' : 'rgba(128, 87, 255, 0.75)';
+                const bgPreview = document.querySelector(`[data-color-preview="${rowIndex}-bg"]`);
+                const blobPreview = document.querySelector(`[data-color-preview="${rowIndex}-blob"]`);
+                const bgValue = document.querySelector(`[data-color-value="${rowIndex}-bg"]`);
+                const blobValue = document.querySelector(`[data-color-value="${rowIndex}-blob"]`);
+                
+                if (bgPreview) bgPreview.style.background = bgColor;
+                if (blobPreview) blobPreview.style.background = blobColor;
+                if (bgValue) bgValue.textContent = bgColor;
+                if (blobValue) blobValue.textContent = blobColor;
+                
+                updateColorPreview(rowIndex, 'bg', rowState[rowIndex].transparency.bg);
+                updateColorPreview(rowIndex, 'blob', rowState[rowIndex].transparency.blob);
+            }
+        }
+
+        // Handle colors section collapse/expand
+        document.querySelectorAll('.colors-section-title').forEach(title => {
+            title.addEventListener('click', function() {
+                const colorsSection = this.closest('.colors-section');
+                colorsSection.classList.toggle('collapsed');
+            });
+        });
+
+        // Handle transparency sliders
+        document.querySelectorAll('.transparency-slider').forEach(slider => {
+            slider.addEventListener('input', function() {
+                const [rowIndex, colorType] = this.dataset.transparency.split('-');
+                const transparency = parseInt(this.value);
+                
+                // Update state
+                rowState[rowIndex].transparency[colorType] = transparency;
+                
+                // Update display
+                const valueDisplay = document.querySelector(`[data-transparency-value="${this.dataset.transparency}"]`);
+                valueDisplay.textContent = transparency + '%';
+                
+                // Update color preview with transparency
+                updateColorPreview(rowIndex, colorType, transparency);
+                
+                // Apply transparency
+                applyTransparency(rowIndex, colorType, transparency);
+            });
+        });
+
+        // Update color preview box with transparency
+        function updateColorPreview(rowIndex, colorType, transparency) {
+            const currentType = rowState[rowIndex].type;
+            const swapped = rowState[rowIndex].colorsSwapped;
+            const alpha = transparency / 100;
+            
+            const previewEl = document.querySelector(`[data-color-preview="${rowIndex}-${colorType}"]`);
+            if (!previewEl) return;
+            
+            let color = '';
+            
+            if (currentType === 'frame-skeleton-enhanced') {
+                if (colorType === 'bg') {
+                    const hex = swapped ? '#b891ff' : '#e8d5ff';
+                    const rgb = hexToRgb(hex);
+                    color = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
+                } else if (colorType === 'blob') {
+                    const hex = swapped ? '#e8d5ff' : '#b891ff';
+                    const rgb = hexToRgb(hex);
+                    color = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
+                }
+            } else if (currentType === 'ai-shimmer-8') {
+                if (colorType === 'bg') {
+                    const hex = swapped ? '#D84E76' : '#8057FF';
+                    const rgb = hexToRgb(hex);
+                    color = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
+                } else if (colorType === 'blob1') {
+                    const rgb = hexToRgb('#8057FF');
+                    color = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
+                } else if (colorType === 'blob2') {
+                    const rgb = hexToRgb('#D84E76');
+                    color = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha})`;
+                }
+            } else if (currentType === 'ai-shimmer-10') {
+                if (colorType === 'bg') {
+                    const baseColor = swapped ? 'rgba(128, 87, 255, 0.5)' : 'rgba(216, 78, 118, 0.5)';
+                    const match = baseColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+                    if (match) {
+                        const r = parseInt(match[1]);
+                        const g = parseInt(match[2]);
+                        const b = parseInt(match[3]);
+                        color = `rgba(${r}, ${g}, ${b}, ${alpha * 0.5})`;
+                    }
+                } else if (colorType === 'blob') {
+                    const baseColor = swapped ? 'rgba(216, 78, 118, 0.75)' : 'rgba(128, 87, 255, 0.75)';
+                    const match = baseColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+                    if (match) {
+                        const r = parseInt(match[1]);
+                        const g = parseInt(match[2]);
+                        const b = parseInt(match[3]);
+                        color = `rgba(${r}, ${g}, ${b}, ${alpha * 0.75})`;
+                    }
+                }
+            }
+            
+            if (color) {
+                previewEl.style.background = color;
+            }
+        }
+
+        // Apply speed to all animations in a row
+        function applySpeedToRow(rowIndex, speed) {
+            const targets = document.querySelectorAll(`.anim-target[data-row="${rowIndex}"]`);
+            const currentType = rowState[rowIndex].type;
+            const baseDuration = baseDurations[currentType] || 3;
+            const newDuration = baseDuration / speed;
+            
+            targets.forEach(target => {
+                // Update animation duration for ::before and ::after pseudo-elements
+                const style = target.style;
+                style.setProperty('--animation-duration', `${newDuration}s`);
+                
+                // Apply to pseudo-elements via CSS custom property
+                const computedStyle = window.getComputedStyle(target, '::before');
+                const animationName = getAnimationName(target, currentType);
+                
+                // Create a style element or update existing one
+                updateAnimationDuration(target, animationName, newDuration);
+            });
+        }
+
+        // Get animation name based on type
+        function getAnimationName(element, type) {
+            const classList = element.classList;
+            if (classList.contains('frame-skeleton-enhanced')) {
+                return 'blob-rotate-counterclockwise';
+            } else if (classList.contains('ai-shimmer-8')) {
+                // Check if it's ::before or ::after by checking which animation exists
+                return 'blob-clockwise-1-8'; // Default to before
+            } else if (classList.contains('ai-shimmer-10')) {
+                return 'blob-rotate-counterclockwise-10';
+            }
+            return '';
+        }
+
+        // Update animation duration using CSS
+        function updateAnimationDuration(element, animationName, duration) {
+            // Create or update a style element for this row
+            const rowIndex = element.dataset.row;
+            const targetIndex = Array.from(document.querySelectorAll(`.anim-target[data-row="${rowIndex}"]`)).indexOf(element);
+            let styleId = `row-${rowIndex}-speed-style-${targetIndex}`;
+            let styleEl = document.getElementById(styleId);
+            
+            if (!styleEl) {
+                styleEl = document.createElement('style');
+                styleEl.id = styleId;
+                document.head.appendChild(styleEl);
+            }
+            
+            const currentType = rowState[rowIndex].type;
+            const direction = rowState[rowIndex].direction;
+            let css = '';
+            
+            if (currentType === 'frame-skeleton-enhanced') {
+                if (direction === 'random') {
+                    const animName = `random-blob-${rowIndex}-${targetIndex}`;
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].frame-skeleton-enhanced::before {
+                            animation-duration: ${duration}s !important;
+                            animation-name: ${animName} !important;
+                        }
+                    `;
+                } else {
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].frame-skeleton-enhanced::before {
+                            animation-duration: ${duration}s !important;
+                        }
+                    `;
+                }
+            } else if (currentType === 'ai-shimmer-8') {
+                if (direction === 'random') {
+                    const animName1 = `random-blob-${rowIndex}-${targetIndex}-1`;
+                    const animName2 = `random-blob-${rowIndex}-${targetIndex}-2`;
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].ai-shimmer-8::before {
+                            animation-duration: ${duration}s !important;
+                            animation-name: ${animName1} !important;
+                        }
+                        .anim-target[data-row="${rowIndex}"].ai-shimmer-8::after {
+                            animation-duration: ${duration}s !important;
+                            animation-name: ${animName2} !important;
+                        }
+                    `;
+                } else {
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].ai-shimmer-8::before {
+                            animation-duration: ${duration}s !important;
+                        }
+                        .anim-target[data-row="${rowIndex}"].ai-shimmer-8::after {
+                            animation-duration: ${duration}s !important;
+                        }
+                    `;
+                }
+            } else if (currentType === 'ai-shimmer-10') {
+                if (direction === 'random') {
+                    const animName = `random-blob-${rowIndex}-${targetIndex}`;
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].ai-shimmer-10::before {
+                            animation-duration: ${duration}s !important;
+                            animation-name: ${animName} !important;
+                        }
+                    `;
+                } else {
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].ai-shimmer-10::before {
+                            animation-duration: ${duration}s !important;
+                        }
+                    `;
+                }
+            }
+            
+            styleEl.textContent = css;
+        }
+
+        // Simple Perlin-like noise function for smooth random values
+        function noise(x, seed) {
+            const n = Math.sin(x * 12.9898 + seed) * 43758.5453;
+            return n - Math.floor(n);
+        }
+        
+        // Interpolate between two values with smooth curve
+        function smoothInterpolate(a, b, t) {
+            t = t * t * (3 - 2 * t); // Smoothstep
+            return a + (b - a) * t;
+        }
+        
+        // Stochastic movement generator with momentum and area exploration
+        function generateStochasticMovement(numKeyframes, seed, bounds, exploreArea = true) {
+            const keyframes = [];
+            
+            // Create more attraction points to ensure full surface coverage
+            const attractionPoints = [];
+            if (exploreArea) {
+                // Generate 8-10 attraction points to cover all areas including corners and edges
+                const numAttractions = 9;
+                for (let i = 0; i < numAttractions; i++) {
+                    // Distribute points including corners, edges, and center
+                    const positions = [
+                        { top: bounds.top.min, left: bounds.left.min }, // Top-left corner
+                        { top: bounds.top.min, left: (bounds.left.min + bounds.left.max) / 2 }, // Top edge
+                        { top: bounds.top.min, left: bounds.left.max }, // Top-right corner
+                        { top: (bounds.top.min + bounds.top.max) / 2, left: bounds.left.min }, // Left edge
+                        { top: (bounds.top.min + bounds.top.max) / 2, left: (bounds.left.min + bounds.left.max) / 2 }, // Center
+                        { top: (bounds.top.min + bounds.top.max) / 2, left: bounds.left.max }, // Right edge
+                        { top: bounds.top.max, left: bounds.left.min }, // Bottom-left corner
+                        { top: bounds.top.max, left: (bounds.left.min + bounds.left.max) / 2 }, // Bottom edge
+                        { top: bounds.top.max, left: bounds.left.max } // Bottom-right corner
+                    ];
+                    if (i < positions.length) {
+                        attractionPoints.push(positions[i]);
+                    } else {
+                        // Random positions for additional points
+                        attractionPoints.push({
+                            top: bounds.top.min + Math.random() * (bounds.top.max - bounds.top.min),
+                            left: bounds.left.min + Math.random() * (bounds.left.max - bounds.left.min)
+                        });
+                    }
+                }
+            }
+            
+            // Much stronger initial velocities to ensure dramatic movement
+            const velocities = {
+                top: (Math.random() - 0.5) * 3.5,
+                left: (Math.random() - 0.5) * 3.5,
+                scale: (Math.random() - 0.5) * 0.05,
+                rotate: (Math.random() - 0.5) * 5
+            };
+            
+            // Start from a random corner or edge to ensure we explore
+            const startPositions = [
+                { top: bounds.top.min, left: bounds.left.min },
+                { top: bounds.top.min, left: bounds.left.max },
+                { top: bounds.top.max, left: bounds.left.min },
+                { top: bounds.top.max, left: bounds.left.max },
+                { top: (bounds.top.min + bounds.top.max) / 2, left: bounds.left.min },
+                { top: (bounds.top.min + bounds.top.max) / 2, left: bounds.left.max },
+                { top: bounds.top.min, left: (bounds.left.min + bounds.left.max) / 2 },
+                { top: bounds.top.max, left: (bounds.left.min + bounds.left.max) / 2 }
+            ];
+            const startPos = startPositions[Math.floor(Math.random() * startPositions.length)];
+            
+            // Initial position
+            let position = {
+                top: startPos.top,
+                left: startPos.left,
+                scale: bounds.scale.min + Math.random() * (bounds.scale.max - bounds.scale.min),
+                rotate: Math.random() * 360
+            };
+            
+            keyframes.push({ ...position });
+            
+            let currentAttractionIndex = 0;
+            
+            // Generate keyframes using stochastic process with momentum and area exploration
+            for (let i = 1; i < numKeyframes; i++) {
+                const t = i / (numKeyframes - 1);
+                
+                // Add noise-based acceleration (Brownian motion) - dramatically increased
+                const noiseTop = (noise(t * 12 + seed, seed) - 0.5) * 2.5;
+                const noiseLeft = (noise(t * 12 + seed + 100, seed) - 0.5) * 2.5;
+                const noiseScale = (noise(t * 12 + seed + 200, seed) - 0.5) * 0.04;
+                const noiseRotate = (noise(t * 12 + seed + 300, seed) - 0.5) * 6;
+                
+                // Add attraction force toward different areas to ensure exploration
+                if (exploreArea && attractionPoints.length > 0) {
+                    const attraction = attractionPoints[currentAttractionIndex];
+                    const distTop = attraction.top - position.top;
+                    const distLeft = attraction.left - position.left;
+                    const distance = Math.sqrt(distTop * distTop + distLeft * distLeft);
+                    
+                    // Switch to next attraction point more aggressively to ensure full coverage
+                    if (distance < 25 || (i % Math.max(1, Math.floor(numKeyframes / (attractionPoints.length * 1.5))) === 0)) {
+                        currentAttractionIndex = (currentAttractionIndex + 1) % attractionPoints.length;
+                    }
+                    
+                    const newAttraction = attractionPoints[currentAttractionIndex];
+                    const attractionForce = 0.35; // Much stronger pull toward attraction point
+                    const attractionTop = (newAttraction.top - position.top) * attractionForce;
+                    const attractionLeft = (newAttraction.left - position.left) * attractionForce;
+                    
+                    // Update velocity with noise, attraction, and less damping for more movement
+                    velocities.top = velocities.top * 0.5 + noiseTop * 0.35 + attractionTop * 0.15;
+                    velocities.left = velocities.left * 0.5 + noiseLeft * 0.35 + attractionLeft * 0.15;
+                } else {
+                    // Update velocity with noise and less damping for more dramatic movement
+                    velocities.top = velocities.top * 0.5 + noiseTop * 0.5;
+                    velocities.left = velocities.left * 0.5 + noiseLeft * 0.5;
+                }
+                
+                velocities.scale = velocities.scale * 0.6 + noiseScale * 0.4;
+                velocities.rotate = velocities.rotate * 0.6 + noiseRotate * 0.4;
+                
+                // Apply velocity to position
+                position.top += velocities.top;
+                position.left += velocities.left;
+                position.scale += velocities.scale;
+                position.rotate += velocities.rotate;
+                
+                // Boundary constraints with stronger bounce - allow slight overshoot for dramatic effect
+                if (position.top < bounds.top.min) {
+                    position.top = bounds.top.min;
+                    velocities.top *= -0.8; // Stronger bounce
+                } else if (position.top > bounds.top.max) {
+                    position.top = bounds.top.max;
+                    velocities.top *= -0.8;
+                }
+                
+                if (position.left < bounds.left.min) {
+                    position.left = bounds.left.min;
+                    velocities.left *= -0.8;
+                } else if (position.left > bounds.left.max) {
+                    position.left = bounds.left.max;
+                    velocities.left *= -0.8;
+                }
+                
+                position.scale = Math.max(bounds.scale.min, Math.min(bounds.scale.max, position.scale));
+                position.rotate = position.rotate % 360;
+                
+                keyframes.push({ ...position });
+            }
+            
+            return keyframes;
+        }
+
+        // Generate random organic keyframes using stochastic movement
+        function generateRandomKeyframes(animationName, baseDuration, animationType) {
+            // Use more keyframes for smoother but more dramatic stochastic movement
+            const numKeyframes = 15; // More keyframes for smoother path
+            const seed = Math.random() * 1000;
+            
+            // Determine if this animation uses translate(-50%, -50%) pattern
+            const usesCenteredTransform = animationType === 'frame-skeleton-enhanced' || animationType === 'ai-shimmer-10';
+            
+            if (usesCenteredTransform) {
+                // For centered animations - dramatically increased offset to cover entire thumbnail
+                // Use translate offset to move the blob across the full surface
+                const bounds = {
+                    top: { min: -80, max: 80 }, // Much larger offset - covers entire thumbnail and beyond
+                    left: { min: -80, max: 80 }, // Much larger offset - covers entire thumbnail and beyond
+                    scale: { min: 0.9, max: 1.4 }, // Larger scale variation for more visibility
+                    rotate: { min: 0, max: 1080 } // More rotations
+                };
+                
+                const forwardKeyframes = generateStochasticMovement(numKeyframes, seed, bounds, true);
+                
+                // Create bouncing effect: forward path (0-50%) then reverse path (50-100%)
+                const bounceKeyframes = [...forwardKeyframes];
+                // Reverse the path for bounce back (excluding the last frame to avoid duplication)
+                for (let i = forwardKeyframes.length - 2; i >= 0; i--) {
+                    bounceKeyframes.push({ ...forwardKeyframes[i] });
+                }
+                
+                // Build keyframes CSS with translate(-50%, -50%)
+                const totalKeyframes = bounceKeyframes.length;
+                const percentages = [];
+                for (let i = 0; i < totalKeyframes; i++) {
+                    percentages.push((i / (totalKeyframes - 1)) * 100);
+                }
+                
+                let keyframeCss = `@keyframes ${animationName} {\n`;
+                
+                percentages.forEach((percent, index) => {
+                    const kf = bounceKeyframes[index];
+                    // Smooth filter variations using noise
+                    const blur = 18 + (noise(percent / 100 * 3 + seed, seed + 400) - 0.5) * 4;
+                    const saturate = 1.1 + (noise(percent / 100 * 3 + seed, seed + 500) - 0.5) * 0.1;
+                    const contrast = 1.05 + (noise(percent / 100 * 3 + seed, seed + 600) - 0.5) * 0.05;
+                    
+                    keyframeCss += `    ${percent.toFixed(1)}% {\n`;
+                    // Add position offset to move blob around thumbnail surface
+                    keyframeCss += `        transform: translate(calc(-50% + ${kf.left.toFixed(1)}%), calc(-50% + ${kf.top.toFixed(1)}%)) rotate(${kf.rotate.toFixed(1)}deg) scale(${kf.scale.toFixed(3)});\n`;
+                    keyframeCss += `        filter: blur(${blur.toFixed(1)}px) saturate(${saturate.toFixed(3)}) contrast(${contrast.toFixed(3)});\n`;
+                    keyframeCss += `    }\n`;
+                });
+                
+                keyframeCss += `}`;
+                return keyframeCss;
+            } else {
+                // For ai-shimmer-8 style animations - use entire thumbnail and beyond for dramatic effect
+                // Expanded bounds beyond 100% to ensure full coverage and visible movement
+                const bounds = {
+                    top: { min: -20, max: 120 }, // Go beyond edges for maximum visibility
+                    left: { min: -20, max: 120 }, // Go beyond edges for maximum visibility
+                    scale: { min: 1.0, max: 1.8 }, // Larger scale range
+                    rotate: { min: 0, max: 1440 } // Even more rotations for dramatic effect
+                };
+                
+                const forwardKeyframes = generateStochasticMovement(numKeyframes, seed, bounds, true);
+                
+                // Create bouncing effect: forward path (0-50%) then reverse path (50-100%)
+                const bounceKeyframes = [...forwardKeyframes];
+                // Reverse the path for bounce back (excluding the last frame to avoid duplication)
+                for (let i = forwardKeyframes.length - 2; i >= 0; i--) {
+                    bounceKeyframes.push({ ...forwardKeyframes[i] });
+                }
+                
+                // Build keyframes CSS
+                const totalKeyframes = bounceKeyframes.length;
+                const percentages = [];
+                for (let i = 0; i < totalKeyframes; i++) {
+                    percentages.push((i / (totalKeyframes - 1)) * 100);
+                }
+                
+                let keyframeCss = `@keyframes ${animationName} {\n`;
+                
+                percentages.forEach((percent, index) => {
+                    const kf = bounceKeyframes[index];
+                    // Smooth filter variations using noise
+                    const blur = 33 + (noise(percent / 100 * 3 + seed, seed + 400) - 0.5) * 4;
+                    const saturate = 1.15 + (noise(percent / 100 * 3 + seed, seed + 500) - 0.5) * 0.15;
+                    const contrast = 1.1 + (noise(percent / 100 * 3 + seed, seed + 600) - 0.5) * 0.1;
+                    
+                    keyframeCss += `    ${percent.toFixed(1)}% {\n`;
+                    keyframeCss += `        top: ${kf.top.toFixed(2)}%;\n`;
+                    keyframeCss += `        left: ${kf.left.toFixed(2)}%;\n`;
+                    keyframeCss += `        transform: scale(${kf.scale.toFixed(3)}) rotate(${kf.rotate.toFixed(1)}deg);\n`;
+                    keyframeCss += `        filter: blur(${blur.toFixed(1)}px) saturate(${saturate.toFixed(3)}) contrast(${contrast.toFixed(3)});\n`;
+                    keyframeCss += `    }\n`;
+                });
+                
+                keyframeCss += `}`;
+                return keyframeCss;
+            }
+        }
+
+        // Apply direction to all animations in a row
+        function applyDirectionToRow(rowIndex, direction) {
+            const targets = document.querySelectorAll(`.anim-target[data-row="${rowIndex}"]`);
+            const currentType = rowState[rowIndex].type;
+            
+            targets.forEach((target, targetIndex) => {
+                let styleId = `row-${rowIndex}-direction-style-${targetIndex}`;
+                let styleEl = document.getElementById(styleId);
+                
+                if (!styleEl) {
+                    styleEl = document.createElement('style');
+                    styleEl.id = styleId;
+                    document.head.appendChild(styleEl);
+                }
+                
+                let css = '';
+                
+                if (direction === 'random') {
+                    // Generate random keyframes for each target
+                    const baseDuration = baseDurations[currentType] || 3;
+                    const speed = rowState[rowIndex].speed;
+                    const actualDuration = baseDuration / speed;
+                    
+                    if (currentType === 'frame-skeleton-enhanced') {
+                        const animName = `random-blob-${rowIndex}-${targetIndex}`;
+                        const keyframes = generateRandomKeyframes(animName, baseDuration, currentType);
+                        
+                        // Add keyframes
+                        let keyframeStyleId = `row-${rowIndex}-keyframes-${targetIndex}`;
+                        let keyframeStyleEl = document.getElementById(keyframeStyleId);
+                        if (!keyframeStyleEl) {
+                            keyframeStyleEl = document.createElement('style');
+                            keyframeStyleEl.id = keyframeStyleId;
+                            document.head.appendChild(keyframeStyleEl);
+                        }
+                        keyframeStyleEl.textContent = keyframes;
+                        
+                        css = `
+                            .anim-target[data-row="${rowIndex}"].frame-skeleton-enhanced::before {
+                                animation-name: ${animName} !important;
+                                animation-duration: ${actualDuration}s !important;
+                                animation-direction: normal !important;
+                                animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+                                animation-iteration-count: infinite !important;
+                            }
+                        `;
+                    } else if (currentType === 'ai-shimmer-8') {
+                        // Generate two random animations for ::before and ::after
+                        const animName1 = `random-blob-${rowIndex}-${targetIndex}-1`;
+                        const animName2 = `random-blob-${rowIndex}-${targetIndex}-2`;
+                        const keyframes1 = generateRandomKeyframes(animName1, baseDuration, currentType);
+                        const keyframes2 = generateRandomKeyframes(animName2, baseDuration, currentType);
+                        
+                        let keyframeStyleId = `row-${rowIndex}-keyframes-${targetIndex}`;
+                        let keyframeStyleEl = document.getElementById(keyframeStyleId);
+                        if (!keyframeStyleEl) {
+                            keyframeStyleEl = document.createElement('style');
+                            keyframeStyleEl.id = keyframeStyleId;
+                            document.head.appendChild(keyframeStyleEl);
+                        }
+                        keyframeStyleEl.textContent = keyframes1 + '\n' + keyframes2;
+                        
+                        css = `
+                            .anim-target[data-row="${rowIndex}"].ai-shimmer-8::before {
+                                animation-name: ${animName1} !important;
+                                animation-duration: ${actualDuration}s !important;
+                                animation-direction: normal !important;
+                                animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+                                animation-iteration-count: infinite !important;
+                            }
+                            .anim-target[data-row="${rowIndex}"].ai-shimmer-8::after {
+                                animation-name: ${animName2} !important;
+                                animation-duration: ${actualDuration}s !important;
+                                animation-direction: normal !important;
+                                animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+                                animation-iteration-count: infinite !important;
+                                animation-delay: -${actualDuration / 2}s !important;
+                            }
+                        `;
+                    } else if (currentType === 'ai-shimmer-10') {
+                        const animName = `random-blob-${rowIndex}-${targetIndex}`;
+                        const keyframes = generateRandomKeyframes(animName, baseDuration, currentType);
+                        
+                        let keyframeStyleId = `row-${rowIndex}-keyframes-${targetIndex}`;
+                        let keyframeStyleEl = document.getElementById(keyframeStyleId);
+                        if (!keyframeStyleEl) {
+                            keyframeStyleEl = document.createElement('style');
+                            keyframeStyleEl.id = keyframeStyleId;
+                            document.head.appendChild(keyframeStyleEl);
+                        }
+                        keyframeStyleEl.textContent = keyframes;
+                        
+                        css = `
+                            .anim-target[data-row="${rowIndex}"].ai-shimmer-10::before {
+                                animation-name: ${animName} !important;
+                                animation-duration: ${actualDuration}s !important;
+                                animation-direction: normal !important;
+                                animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+                                animation-iteration-count: infinite !important;
+                            }
+                        `;
+                    }
+                } else {
+                    // Normal (Left) or Reverse (Right)
+                    const reverse = direction === 'reverse' ? 'reverse' : 'normal';
+                    
+                    if (currentType === 'frame-skeleton-enhanced') {
+                        css = `
+                            .anim-target[data-row="${rowIndex}"].frame-skeleton-enhanced::before {
+                                animation-name: blob-rotate-counterclockwise !important;
+                                animation-direction: ${reverse} !important;
+                            }
+                        `;
+                    } else if (currentType === 'ai-shimmer-8') {
+                        css = `
+                            .anim-target[data-row="${rowIndex}"].ai-shimmer-8::before {
+                                animation-name: blob-clockwise-1-8 !important;
+                                animation-direction: ${reverse} !important;
+                            }
+                            .anim-target[data-row="${rowIndex}"].ai-shimmer-8::after {
+                                animation-name: blob-clockwise-2-8 !important;
+                                animation-direction: ${reverse} !important;
+                            }
+                        `;
+                    } else if (currentType === 'ai-shimmer-10') {
+                        css = `
+                            .anim-target[data-row="${rowIndex}"].ai-shimmer-10::before {
+                                animation-name: blob-rotate-counterclockwise-10 !important;
+                                animation-direction: ${reverse} !important;
+                            }
+                        `;
+                    }
+                }
+                
+                styleEl.textContent = css;
+            });
+        }
+
+        // Apply size to all animations in a row
+        function applySizeToRow(rowIndex, size) {
+            const targets = document.querySelectorAll(`.anim-target[data-row="${rowIndex}"]`);
+            const currentType = rowState[rowIndex].type;
+            
+            let styleId = `row-${rowIndex}-size-style`;
+            let styleEl = document.getElementById(styleId);
+            
+            if (!styleEl) {
+                styleEl = document.createElement('style');
+                styleEl.id = styleId;
+                document.head.appendChild(styleEl);
+            }
+            
+            let css = '';
+            
+            if (currentType === 'frame-skeleton-enhanced') {
+                css = `
+                    .anim-target[data-row="${rowIndex}"].frame-skeleton-enhanced::before {
+                        width: ${size}px !important;
+                        height: ${size}px !important;
+                    }
+                `;
+            } else if (currentType === 'ai-shimmer-8') {
+                // ai-shimmer-8 has two blobs (::before and ::after)
+                const size2 = Math.round(size * 0.93); // Second blob is slightly smaller (280/300 ratio)
+                css = `
+                    .anim-target[data-row="${rowIndex}"].ai-shimmer-8::before {
+                        width: ${size}px !important;
+                        height: ${size}px !important;
+                    }
+                    .anim-target[data-row="${rowIndex}"].ai-shimmer-8::after {
+                        width: ${size2}px !important;
+                        height: ${size2}px !important;
+                    }
+                `;
+            } else if (currentType === 'ai-shimmer-10') {
+                css = `
+                    .anim-target[data-row="${rowIndex}"].ai-shimmer-10::before {
+                        width: ${size}px !important;
+                        height: ${size}px !important;
+                    }
+                `;
+            }
+            
+            styleEl.textContent = css;
+        }
+
+        // Apply color swap to all animations in a row
+        // Note: This function now just updates state - transparency function handles actual color application
+        function applyColorSwap(rowIndex, swapped) {
+            // Remove old color swap styles - let transparency handle colors
+            const styleId = `row-${rowIndex}-color-style`;
+            const styleEl = document.getElementById(styleId);
+            if (styleEl) {
+                styleEl.remove();
+            }
+            
+            // Reapply all transparencies with swapped colors
+            const currentType = rowState[rowIndex].type;
+            if (currentType === 'frame-skeleton-enhanced') {
+                applyTransparency(rowIndex, 'bg', rowState[rowIndex].transparency.bg);
+                applyTransparency(rowIndex, 'blob', rowState[rowIndex].transparency.blob);
+            } else if (currentType === 'ai-shimmer-8') {
+                applyTransparency(rowIndex, 'bg', rowState[rowIndex].transparency.bg);
+                applyTransparency(rowIndex, 'blob1', rowState[rowIndex].transparency.blob1);
+                applyTransparency(rowIndex, 'blob2', rowState[rowIndex].transparency.blob2);
+            } else if (currentType === 'ai-shimmer-10') {
+                applyTransparency(rowIndex, 'bg', rowState[rowIndex].transparency.bg);
+                applyTransparency(rowIndex, 'blob', rowState[rowIndex].transparency.blob);
+            }
+        }
+
+        // Convert hex to RGB
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : null;
+        }
+
+        // Apply transparency to colors - rebuilds all transparency styles for the row
+        function applyTransparency(rowIndex, colorType, transparency) {
+            const currentType = rowState[rowIndex].type;
+            const swapped = rowState[rowIndex].colorsSwapped;
+            const trans = rowState[rowIndex].transparency;
+            
+            // Use separate style elements for each color type to avoid conflicts
+            const styleId = `row-${rowIndex}-transparency-${colorType}`;
+            let styleEl = document.getElementById(styleId);
+            
+            if (!styleEl) {
+                styleEl = document.createElement('style');
+                styleEl.id = styleId;
+                document.head.appendChild(styleEl);
+            }
+            
+            let css = '';
+            const alpha = transparency / 100;
+            
+            if (currentType === 'frame-skeleton-enhanced') {
+                if (colorType === 'bg') {
+                    const color = swapped ? '#b891ff' : '#e8d5ff';
+                    const rgb = hexToRgb(color);
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].frame-skeleton-enhanced {
+                            background: rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha}) !important;
+                        }
+                    `;
+                } else if (colorType === 'blob') {
+                    const color = swapped ? '#e8d5ff' : '#b891ff';
+                    const rgb = hexToRgb(color);
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].frame-skeleton-enhanced::before {
+                            background: radial-gradient(
+                                circle at 30% 30%,
+                                rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 1.0}) 0%,
+                                rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 0.8}) 25%,
+                                rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 0.5}) 45%,
+                                rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 0.3}) 60%,
+                                transparent 75%
+                            ) !important;
+                        }
+                    `;
+                }
+            } else if (currentType === 'ai-shimmer-8') {
+                if (colorType === 'bg') {
+                    const color = swapped ? '#D84E76' : '#8057FF';
+                    const rgb = hexToRgb(color);
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].ai-shimmer-8 {
+                            background: rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha}) !important;
+                        }
+                    `;
+                } else if (colorType === 'blob1') {
+                    const color = '#8057FF';
+                    const rgb = hexToRgb(color);
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].ai-shimmer-8::before {
+                            background: radial-gradient(circle, rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 1.0}) 0%, rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 0.95}) 20%, rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 0.7}) 35%, rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 0.4}) 50%, transparent 65%) !important;
+                        }
+                    `;
+                } else if (colorType === 'blob2') {
+                    const color = '#D84E76';
+                    const rgb = hexToRgb(color);
+                    css = `
+                        .anim-target[data-row="${rowIndex}"].ai-shimmer-8::after {
+                            background: radial-gradient(circle, rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 1.0}) 0%, rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 0.95}) 20%, rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 0.7}) 35%, rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alpha * 0.4}) 50%, transparent 65%) !important;
+                        }
+                    `;
+                }
+            } else if (currentType === 'ai-shimmer-10') {
+                if (colorType === 'bg') {
+                    const baseColor = swapped ? 'rgba(128, 87, 255, 0.5)' : 'rgba(216, 78, 118, 0.5)';
+                    const match = baseColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+                    if (match) {
+                        const r = parseInt(match[1]);
+                        const g = parseInt(match[2]);
+                        const b = parseInt(match[3]);
+                        css = `
+                            .anim-target[data-row="${rowIndex}"].ai-shimmer-10 {
+                                background: rgba(${r}, ${g}, ${b}, ${alpha * 0.5}) !important;
+                            }
+                        `;
+                    }
+                } else if (colorType === 'blob') {
+                    const baseColor = swapped ? 'rgba(216, 78, 118, 0.75)' : 'rgba(128, 87, 255, 0.75)';
+                    const match = baseColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+                    if (match) {
+                        const r = parseInt(match[1]);
+                        const g = parseInt(match[2]);
+                        const b = parseInt(match[3]);
+                        css = `
+                            .anim-target[data-row="${rowIndex}"].ai-shimmer-10::before {
+                                background: radial-gradient(
+                                    circle at 30% 30%,
+                                    rgba(${r}, ${g}, ${b}, ${alpha * 0.75}) 0%,
+                                    rgba(${r}, ${g}, ${b}, ${alpha * 0.6}) 25%,
+                                    rgba(${r}, ${g}, ${b}, ${alpha * 0.375}) 45%,
+                                    rgba(${r}, ${g}, ${b}, ${alpha * 0.225}) 60%,
+                                    transparent 75%
+                                ) !important;
+                            }
+                        `;
+                    }
+                }
+            }
+            
+            styleEl.textContent = css;
+        }
+
+        // Initialize first row
+        applySpeedToRow(0, 1);
+        applySizeToRow(0, 200);
+        applySizeToRow(1, 300);
+        applySizeToRow(2, 200);
+        
+        // Initialize color previews
+        updateColorPreview(0, 'bg', 100);
+        updateColorPreview(0, 'blob', 100);
+        updateColorPreview(1, 'bg', 100);
+        updateColorPreview(1, 'blob1', 100);
+        updateColorPreview(1, 'blob2', 100);
+        updateColorPreview(2, 'bg', 50);
+        updateColorPreview(2, 'blob', 75);
+        
+        // When random is selected, regenerate on each click for new patterns
+        document.querySelectorAll('.direction-btn[data-direction="random"]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Small delay to ensure state is updated
+                setTimeout(() => {
+                    const rowIndex = this.dataset.row;
+                    if (rowState[rowIndex].direction === 'random') {
+                        applyDirectionToRow(rowIndex, 'random');
+                    }
+                }, 10);
+            });
+        });
+    </script>
+</body>
+</html>
